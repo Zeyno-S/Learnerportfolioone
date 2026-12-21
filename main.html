@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TRANSFORMATIONS.EXE</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section id="loading-screen">
+
+        <p class="system">1866 // 2005</p>
+
+        <h1>TRANSFORMATIONS<span>.EXE</span></h1>
+
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+
+        <button onclick="startGame()">START GAME</button>
+
+        <p class="footer">PRESS START TO CONTINUE</p>
+
+    </section>
+
+    <section id="character-screen" class="hidden">
+
+        <div id="error-message"></div>
+
+        <p class="system">PLAYER SELECT // 001</p>
+
+        <h1 class="flicker">CHOOSE YOUR FIGHTER</h1>
+
+        <div class="character-container">
+
+            <!-- marm -->
+
+            <div class="character-card"
+                 onmouseenter="assistantReact('marmeladov')"
+                 onmouseleave="assistantReset()">
+
+                <img
+                    class="portrait character-image"
+                    src="https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-102792-ee6f6ac0-da9f-45fc-bd69-173d5ddd17cf.jpeg"
+                    alt="Marmeladov">
+
+                <h2>MARMELADOV</h2>
+
+                <p>THE PATH OF STAGNATION</p>
+
+                <button onclick="denyAccess(event, 'marmeladov')">
+                    SELECT
+                </button>
+
+            </div>
+
+
+            <!-- svidd -->
+
+            <div class="character-card"
+                 onmouseenter="assistantReact('svidrigailov')"
+                 onmouseleave="assistantReset()">
+
+                <img
+                    class="portrait character-image"
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSslWHugSdTZO7ruv0rt-04bi9lwtKRHr8i8mORCpbAYw&s=10"
+                    alt="Svidrigailov">
+
+                <h2>SVIDRIGAILOV</h2>
+
+                <p>THE PATH OF PLEASURE</p>
+
+                <button onclick="denyAccess(event, 'svidrigailov')">
+                    SELECT
+                </button>
+
+            </div>
+
+
+            <!-- megs -->
+
+            <div class="character-card"
+                 onmouseenter="assistantReact('megatron')"
+                 onmouseleave="assistantReset()">
+
+                <img
+                    class="portrait character-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9Q5aqqkuTL2ZPmAxelKsi7DW3hMRoUF41yzUIH5PhdUPbrDLx63mSw8--&s=10"
+                 alt="Svidrigailov">
+
+                <h2>MEGATRON</h2>
+
+                <p>THE PATH OF TRANSFORMATION</p>
+
+                <button onclick="selectMegatron(event)">
+                    SELECT
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- TELETRAAN char -->
+
+        <div id="assistant-select">
+
+            <div class="speech-box" id="assistant-message">
+                GREETINGS, I'M TELETRAAN-1.
+            </div>
+
+            <div class="robot">
+
+                <div class="antenna"></div>
+
+                <div class="robot-head">
+
+                    <div class="ear left-ear"></div>
+
+                    <div class="robot-face">
+                        <div class="robot-eye"></div>
+                        <div class="robot-eye"></div>
+                        <div class="robot-mouth"></div>
+                    </div>
+
+                    <div class="ear right-ear"></div>
+
+                </div>
+
+                <p class="robot-name">TELETRAAN-1</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- megs visual novel -->
+
+    <section id="story-screen" class="hidden">
+
+        <p class="system">ARCHIVE UNLOCKED // SUBJECT 003</p>
+
+        <h1>MEGATRON</h1>
+
+        <p class="story-subtitle">THE PATH OF TRANSFORMATION</p>
+
+
+
+        <h2 id="slide-title">WORLD BUILDING</h2>
+
+
+        <div class="story-image-container">
+
+            <div id="story-image-placeholder">
+                IMAGE PLACEHOLDER
+            </div>
+
+            <img id="story-image" src="" alt="Story slide image">
+
+        </div>
+
+        <div class="dialogue-container">
+
+            <p class="speaker">TELETRAAN-1 // ARCHIVE NARRATION</p>
+
+            <p id="story-text">
+...
+            </p>
+
+        </div>
+
+
+        <div class="story-controls">
+
+            <button id="previous-button" onclick="previousStory()">
+                &lt;&lt; PREVIOUS
+            </button>
+
+            <button id="next-button" onclick="nextStory()">
+                NEXT &gt;&gt;
+            </button>
+
+            <button onclick="returnToSelect()">
+                EXIT ARCHIVE
+            </button>
+
+        </div>
+
+
+        <div id="story-counter">
+            ARCHIVE FILE 01 // 05
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
